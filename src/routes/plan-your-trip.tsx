@@ -1,0 +1,8 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { CalendarCheck, HeartHandshake, Route as RouteIcon } from 'lucide-react';
+import { EnquiryForm } from '@/components/travel/enquiry-form';
+import { PageIntro } from '@/components/travel/page-parts';
+import { destinations, pageHead } from '@/lib/travel-data';
+export const Route = createFileRoute('/plan-your-trip')({ validateSearch: (search: Record<string, unknown>): { destination?: string } => typeof search['destination'] === 'string' ? { destination: search['destination'] } : {}, head: () => pageHead('Custom Trip Planner', 'Share your dates, travellers and budget to start planning a custom journey.'), component: Planner });
+function Planner() { const { destination } = Route.useSearch();
+ return <><PageIntro eyebrow="CUSTOM TRIP PLANNER" title="Let’s plan something wonderful." description="Share a few details about the trip you have in mind. We’ll use them to begin shaping an itinerary around you."/><section className="section"><div className="container form-page"><aside className="form-aside"><img src={destinations[5]!.image} alt="Kerala backwaters"/><h2>Your journey begins with a conversation.</h2><p>Tell us about your ideal pace, places and priorities, and we’ll take care of the thoughtful details.</p><div className="aside-points"><span className="aside-point"><RouteIcon size={20}/>Personalised destination ideas</span><span className="aside-point"><CalendarCheck size={20}/>Itineraries built around your dates</span><span className="aside-point"><HeartHandshake size={20}/>Guidance for couples, families & groups</span></div></aside><EnquiryForm kind="trip" initialDestination={destination ?? ''}/></div></section></>; }

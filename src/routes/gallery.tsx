@@ -1,0 +1,7 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { useState } from 'react';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { PageIntro, TripCTA } from '@/components/travel/page-parts';
+import { destinations, pageHead, type Destination } from '@/lib/travel-data';
+export const Route = createFileRoute('/gallery')({ head: () => pageHead('Travel Gallery', 'A visual journey through beaches, mountains, cities and landscapes around the world.'), component: Gallery });
+function Gallery() { const [active, setActive] = useState<Destination | null>(null); return <><PageIntro eyebrow="TRAVEL GALLERY" title="Moments worth travelling for." description="A visual collection of the places that inspire our journeys. Select a photograph to see it larger."/><section className="section"><div className="container gallery-grid">{destinations.map(d => <button className="gallery-tile" key={d.slug} onClick={() => setActive(d)} aria-label={`Open ${d.name} photograph`}><img src={d.image} alt={`${d.name}, ${d.country}`} loading="lazy"/><span>{d.name}</span></button>)}</div></section><Dialog open={Boolean(active)} onOpenChange={o => { if (!o) setActive(null); }}><DialogContent className="gallery-dialog">{active && <><img src={active.image} alt={`${active.name}, ${active.country}`}/><DialogTitle>{active.name}</DialogTitle><DialogDescription>{active.subtitle}</DialogDescription></>}</DialogContent></Dialog><TripCTA/></>; }

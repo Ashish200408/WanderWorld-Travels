@@ -1,0 +1,7 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { EnquiryForm } from '@/components/travel/enquiry-form';
+import { PageIntro } from '@/components/travel/page-parts';
+import { destinations, pageHead } from '@/lib/travel-data';
+export const Route = createFileRoute('/contact')({ head: () => pageHead('Contact Us', 'Send WanderWorld Travels a message about your next journey.'), component: Contact });
+function Contact() { return <><PageIntro eyebrow="CONTACT US" title="Let’s talk about your next journey." description="Have a question, a destination in mind or simply an idea? Send us a message and the WanderWorld team will review it."/><section className="section"><div className="container form-page"><aside className="form-aside"><img src={destinations[6]!.image} alt="Singapore city skyline"/><h2>Get in touch <span className="demo-chip">DEMO DETAILS</span></h2><p>The contact details below are fictional and included for demonstration.</p><div className="aside-points"><span className="aside-point"><Mail size={20}/>hello@wanderworld.example.com</span><span className="aside-point"><Phone size={20}/>+91 00000 00000</span><span className="aside-point"><MapPin size={20}/>12 Journey Lane, Bengaluru, India</span><span className="aside-point"><Clock size={20}/>Mon–Sat · 10:00–18:00 (sample hours)</span></div></aside><EnquiryForm kind="contact"/></div></section></>; }
